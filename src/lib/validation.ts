@@ -107,6 +107,9 @@ export const combatSchema = z.object({
   atributo_ataque: z.string().trim().max(40),
   armas: z.array(looseWeaponSchema).max(30),
   arma_ativa: z.string().max(90).nullable(),
+  rd_fisica: z.number().int().min(0).max(999).optional(),
+  rd_magica: z.number().int().min(0).max(999).optional(),
+  rd_nota: z.string().max(500).optional(),
 });
 
 export const skillsSchema = z.object({

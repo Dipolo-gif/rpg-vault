@@ -79,6 +79,12 @@ export type CombatBlock = {
   armas: LooseWeapon[];
   /** Arma em destaque: "item:<id>" ou "avulsa:<id>". */
   arma_ativa: string | null;
+  /** Redução de Dano contra cortante, perfurante e contundente. */
+  rd_fisica: number;
+  /** Redução de Dano contra dano mágico e elemental. */
+  rd_magica: number;
+  /** De onde vem a RD e o que ela não cobre. */
+  rd_nota: string;
 };
 
 export const EMPTY_COMBAT: CombatBlock = {
@@ -90,6 +96,9 @@ export const EMPTY_COMBAT: CombatBlock = {
   atributo_ataque: "",
   armas: [],
   arma_ativa: null,
+  rd_fisica: 0,
+  rd_magica: 0,
+  rd_nota: "",
 };
 
 /** Regra do D&D: o valor do atributo vira modificador. 20 vira +5. */
@@ -116,6 +125,9 @@ export function readCombat(raw: unknown): CombatBlock {
       typeof value.atributo_ataque === "string" ? value.atributo_ataque : "",
     armas: Array.isArray(value.armas) ? value.armas : [],
     arma_ativa: value.arma_ativa ?? null,
+    rd_fisica: Number(value.rd_fisica ?? 0) || 0,
+    rd_magica: Number(value.rd_magica ?? 0) || 0,
+    rd_nota: typeof value.rd_nota === "string" ? value.rd_nota : "",
   };
 }
 

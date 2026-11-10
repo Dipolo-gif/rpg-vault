@@ -215,6 +215,57 @@ export function CombatTab({
         ))}
       </section>
 
+      {/* Redução de Dano: subtrai do dano antes de tirar da vida. */}
+      <section className="vault-panel rounded-2xl border border-border bg-card p-4">
+        <div className="flex flex-wrap items-baseline gap-2">
+          <h3 className="text-xs tracking-widest text-muted-foreground uppercase">
+            Redução de Dano (RD)
+          </h3>
+          <span className="text-xs text-muted-foreground">
+            tira esse valor de cada dano antes de descontar da vida
+          </span>
+        </div>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          {(
+            [
+              ["rd_fisica", "Física", "cortante, perfurante e contundente"],
+              ["rd_magica", "Mágica", "dano mágico e elemental"],
+            ] as const
+          ).map(([field, label, ajuda]) => (
+            <div key={field} className="flex items-center gap-3">
+              <Input
+                id={`combat-${field}`}
+                type="number"
+                min={0}
+                value={combat[field]}
+                onChange={(event) => {
+                  const valor = Math.max(0, Math.trunc(Number(event.target.value) || 0));
+                  setCombat((current) => ({ ...current, [field]: valor }));
+                }}
+                className="w-20 text-center font-mono text-lg"
+                aria-label={`RD ${label}`}
+              />
+              <div className="leading-tight">
+                <Label htmlFor={`combat-${field}`} className="text-sm">
+                  {label}
+                </Label>
+                <p className="text-xs text-muted-foreground">{ajuda}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <Input
+          value={combat.rd_nota}
+          onChange={(event) =>
+            setCombat((current) => ({ ...current, rd_nota: event.target.value }))
+          }
+          maxLength={500}
+          placeholder="De onde vem: Manto de Éter (INT), Defesa Sem Armadura do Bárbaro..."
+          className="mt-3 text-sm"
+          aria-label="Origem da RD"
+        />
+      </section>
+
       {/* Armas avulsas */}
       <section className="space-y-2">
         <div className="flex items-center gap-2">
