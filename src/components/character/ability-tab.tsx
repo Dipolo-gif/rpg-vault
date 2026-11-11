@@ -36,6 +36,13 @@ const TEXTOS = {
     botao: "Adicionar fluxo",
     vazio: "Este personagem não tem habilidades de fluxo.",
   },
+  cla: {
+    titulo: "Clã",
+    descricao:
+      "Habilidades que o personagem herda do clã, da linhagem ou da família. Passiva vale sempre, ativa você liga na hora do uso.",
+    botao: "Adicionar habilidade de clã",
+    vazio: "Nenhuma habilidade de clã ainda.",
+  },
   talento: {
     titulo: "Talentos",
     descricao: "Talentos adquiridos ao longo da campanha.",
@@ -55,7 +62,7 @@ export function AbilityTab({
   onRecharge,
 }: {
   characterId: string;
-  source: "fluxo" | "talento" | "classe";
+  source: "fluxo" | "talento" | "classe" | "cla";
   system: SystemDef;
   /** Lista completa: a aba filtra pela própria fonte. */
   abilities: AbilityRow[];

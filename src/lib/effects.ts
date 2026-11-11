@@ -250,7 +250,7 @@ export function effectiveAttributes(
 export type ActiveSource = {
   key: string;
   label: string;
-  origin: "item" | "fluxo" | "talento" | "classe";
+  origin: "item" | "fluxo" | "talento" | "classe" | "cla";
   effects: Effects;
   /** Texto da descrição, que é onde as regras sem número são escritas. */
   descricao: string | null;
@@ -376,7 +376,7 @@ export type DamageLine = {
   dados: string;
   tipo: string;
   label: string;
-  origin: "arma" | "atributo" | "magico" | "item" | "fluxo" | "talento" | "classe";
+  origin: "arma" | "atributo" | "magico" | "item" | "fluxo" | "talento" | "classe" | "cla";
 };
 
 export type WeaponDamage = {

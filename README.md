@@ -3,7 +3,7 @@
 Cofre pessoal de personagens de RPG de mesa. Cada usuário entra na própria conta
 e encontra só as fichas dele.
 
-A tela do personagem tem nove abas:
+A tela do personagem tem dez abas:
 
 | Aba | O que faz |
 | --- | --- |
@@ -13,6 +13,7 @@ A tela do personagem tem nove abas:
 | **Magias** | espaços por círculo, como na ficha de papel, com as 574 magias do guia e o texto completo de cada uma |
 | **Classe** | habilidades que a classe dá em cada nível |
 | **Fluxo** | habilidades que o personagem tem por si, sem depender de item |
+| **Clã** | habilidades herdadas do clã, da linhagem ou da família |
 | **Talentos** | talentos adquiridos, com catálogo dos guias da mesa e efeito automático |
 | **Galeria** | tokens, retratos, mapas e handouts, com a opção de promover qualquer imagem a avatar |
 | **Lore** | história e anotações longas do personagem |

@@ -35,6 +35,7 @@ const ORIGEM: Record<string, string> = {
   fluxo: "fluxo",
   talento: "talento",
   classe: "classe",
+  cla: "clã",
 };
 
 export function CombatTab({

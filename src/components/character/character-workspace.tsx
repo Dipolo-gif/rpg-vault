@@ -3,6 +3,7 @@
 import { useState } from "react";
 import {
   BookOpen,
+  Castle,
   GraduationCap,
   Images,
   Package,
@@ -44,6 +45,7 @@ const TABS = [
   { id: "magias", label: "Magias", icon: WandSparkles },
   { id: "classe", label: "Classe", icon: GraduationCap },
   { id: "fluxo", label: "Fluxo", icon: Wand2 },
+  { id: "cla", label: "Clã", icon: Castle },
   { id: "talentos", label: "Talentos", icon: Sparkles },
   { id: "galeria", label: "Galeria", icon: Images },
   { id: "lore", label: "Lore", icon: BookOpen },
@@ -351,6 +353,19 @@ export function CharacterWorkspace({
             <AbilityTab
               characterId={character.id}
               source="fluxo"
+              system={system}
+              abilities={abilities}
+              onToggle={abilityToggle}
+              onSaved={abilitySaved}
+              onDelete={abilityDelete}
+              onRecharge={abilityRecharge}
+            />
+          </TabsContent>
+
+          <TabsContent value="cla">
+            <AbilityTab
+              characterId={character.id}
+              source="cla"
               system={system}
               abilities={abilities}
               onToggle={abilityToggle}

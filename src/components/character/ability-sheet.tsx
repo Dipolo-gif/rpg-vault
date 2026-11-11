@@ -38,6 +38,7 @@ const TITULO: Record<AbilitySource, string> = {
   classe: "habilidade de classe",
   fluxo: "habilidade de fluxo",
   talento: "talento",
+  cla: "habilidade de clã",
 };
 
 type Draft = {

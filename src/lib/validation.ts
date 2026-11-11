@@ -190,6 +190,7 @@ export const abilitySourceSchema = z.enum([
   "fluxo",
   "talento",
   "classe",
+  "cla",
 ]);
 export const abilityKindSchema = z.enum(["active", "passive"]);
 

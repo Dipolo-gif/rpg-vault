@@ -79,7 +79,7 @@ export type MagicItemRow = {
   updated_at: string;
 }
 
-export type AbilitySource = "item" | "fluxo" | "talento" | "classe";
+export type AbilitySource = "item" | "fluxo" | "talento" | "classe" | "cla";
 export type AbilityKind = "active" | "passive";
 
 export type AbilityRow = {
