@@ -23,7 +23,7 @@ export function readVital(
 
 export function clampVital(value: VitalValue): VitalValue {
   const max = value.max;
-  const current = Math.max(-999, Math.min(value.current, max ?? 9999));
+  const current = Math.max(-99999, Math.min(value.current, max ?? 9999999));
   return { current, max };
 }
 

@@ -113,7 +113,7 @@ export const combatSchema = z.object({
 });
 
 export const skillsSchema = z.object({
-  prof_bonus: z.number().int().min(-20).max(20),
+  prof_bonus: z.number().int().min(-99).max(999),
   estados: z.record(
     z.string().max(60),
     z.enum(["none", "proficiente", "especialista"]),
@@ -162,8 +162,8 @@ export const spellsBlockSchema = z.object({
 });
 
 const vitalSchema = z.object({
-  current: z.number().int().min(-999).max(9999),
-  max: z.number().int().min(0).max(9999).nullable(),
+  current: z.number().int().min(-99999).max(9999999),
+  max: z.number().int().min(0).max(9999999).nullable(),
 });
 
 export const updateStatsSchema = z
