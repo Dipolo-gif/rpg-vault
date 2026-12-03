@@ -5423,3 +5423,28 @@ export const PODERES_KULOG: ItemGuia[] = [
     "selo": "Materialização · avançado"
   }
 ];
+
+/** As quatro famílias de poder, na ordem das abas. */
+export const GRUPOS_PODER = ["Mana", "Chi", "Bênção", "Materialização"] as const;
+export type GrupoPoder = (typeof GRUPOS_PODER)[number];
+
+/** "Mana · custo 4" vira "Mana". */
+export function grupoDoSelo(selo: string | undefined): string {
+  return (selo ?? "").split(" · ")[0];
+}
+
+const SELO_POR_NOME = new Map(
+  PODERES_KULOG.map((p) => [p.nome.toLowerCase(), p.selo ?? ""]),
+);
+
+/** Família de um poder já na ficha: pelo nome do guia, ou pelo texto. */
+export function grupoDoPoder(nome: string, texto: string | null): string {
+  const doGuia = SELO_POR_NOME.get(nome.toLowerCase());
+  if (doGuia) return grupoDoSelo(doGuia);
+  const t = `${nome} ${texto ?? ""}`.toLowerCase();
+  if (t.includes("bênção") || t.includes("bencao")) return "Bênção";
+  if (t.includes("materializ")) return "Materialização";
+  if (/\bchi\b/.test(t)) return "Chi";
+  if (t.includes("mana")) return "Mana";
+  return "Outros";
+}

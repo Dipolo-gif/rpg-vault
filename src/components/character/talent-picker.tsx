@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { BookMarked, Check, Loader2, Search, TriangleAlert } from "lucide-react";
 import { toast } from "sonner";
 
@@ -17,7 +17,7 @@ import { Input } from "@/components/ui/input";
 import { apiFetch, apiJson } from "@/lib/client-api";
 import type { AbilityRow } from "@/lib/database.types";
 import { describeEffects, readEffects } from "@/lib/effects";
-import type { ItemGuia } from "@/lib/kulog";
+import { grupoDoSelo, type ItemGuia } from "@/lib/kulog";
 import { buscaTalentos, type TalentoCatalogo } from "@/lib/talents";
 import { cn } from "@/lib/utils";
 
@@ -38,6 +38,7 @@ export function TalentPicker({
   source = "talento",
   kind = "passive",
   titulo = "Talentos do guia",
+  grupoInicial,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -52,21 +53,36 @@ export function TalentPicker({
   /** Poderes entram como ativos; talentos e origens, como passivos. */
   kind?: "active" | "passive";
   titulo?: string;
+  /** Abre já filtrado num grupo do selo, como "Chi". */
+  grupoInicial?: string;
 }) {
   const [busca, setBusca] = useState("");
   const [salvando, setSalvando] = useState<string | null>(null);
 
   const total = catalogo ? catalogo.length : buscaTalentos("").length;
+  const grupos = useMemo(() => {
+    const vistos = new Set<string>();
+    for (const item of catalogo ?? []) vistos.add(grupoDoSelo(item.selo));
+    return [...vistos].filter(Boolean);
+  }, [catalogo]);
+  const [grupo, setGrupo] = useState<string>("");
+  useEffect(() => {
+    if (open) setGrupo(grupoInicial ?? "");
+  }, [open, grupoInicial]);
+
   const resultados = useMemo<ItemGuia[]>(() => {
     if (!catalogo) return buscaTalentos(busca);
     const termo = busca.trim().toLowerCase();
-    if (!termo) return catalogo;
-    return catalogo.filter(
+    const base = grupo
+      ? catalogo.filter((t) => grupoDoSelo(t.selo) === grupo)
+      : catalogo;
+    if (!termo) return base;
+    return base.filter(
       (t) =>
         t.nome.toLowerCase().includes(termo) ||
         t.texto.toLowerCase().includes(termo),
     );
-  }, [busca, catalogo]);
+  }, [busca, catalogo, grupo]);
   const tenho = useMemo(
     () => new Set(jaTenho.map((nome) => nome.toLowerCase())),
     [jaTenho],
@@ -119,6 +135,26 @@ export function TalentPicker({
             autoFocus
           />
         </div>
+
+        {grupos.length > 1 && (
+          <div className="flex flex-wrap gap-1.5">
+            {["", ...grupos].map((g) => (
+              <button
+                key={g || "todos"}
+                type="button"
+                onClick={() => setGrupo(g)}
+                className={cn(
+                  "rounded-full border px-3 py-1 text-xs transition-colors",
+                  grupo === g
+                    ? "border-primary bg-primary/15 text-primary"
+                    : "border-border text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {g || "Todos"}
+              </button>
+            ))}
+          </div>
+        )}
 
         <div className="-mx-2 flex-1 space-y-2 overflow-y-auto px-2">
           {resultados.length === 0 && (

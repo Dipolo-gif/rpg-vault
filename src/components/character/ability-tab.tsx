@@ -19,7 +19,13 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import type { AbilityRow } from "@/lib/database.types";
-import { ORIGENS_KULOG, PODERES_KULOG, TALENTOS_KULOG } from "@/lib/kulog";
+import {
+  GRUPOS_PODER,
+  grupoDoPoder,
+  ORIGENS_KULOG,
+  PODERES_KULOG,
+  TALENTOS_KULOG,
+} from "@/lib/kulog";
 import type { SystemDef } from "@/lib/systems";
 
 const TEXTOS = {
@@ -101,7 +107,24 @@ export function AbilityTab({
     source === "talento" ||
     source === "classe" ||
     ((source === "cla" || source === "fluxo") && kulog);
-  const minhas = abilities.filter((ability) => ability.source === source);
+  const todas = abilities.filter((ability) => ability.source === source);
+  /** Kulog separa os Poderes em Mana, Chi, Bênção e Materialização. */
+  const poderes = system.regras === "kulog" && source === "fluxo";
+  const [grupo, setGrupo] = useState<string>("Mana");
+  const contagem = new Map<string, number>();
+  for (const ability of poderes ? todas : []) {
+    const g = grupoDoPoder(ability.name, ability.description_text);
+    contagem.set(g, (contagem.get(g) ?? 0) + 1);
+  }
+  const abas = poderes
+    ? [...GRUPOS_PODER, ...(contagem.get("Outros") ? ["Outros"] : [])]
+    : [];
+  const minhas = poderes
+    ? todas.filter(
+        (ability) =>
+          grupoDoPoder(ability.name, ability.description_text) === grupo,
+      )
+    : todas;
 
   return (
     <div className="space-y-4">
@@ -110,7 +133,7 @@ export function AbilityTab({
           <h2 className="text-display text-lg font-semibold">
             {texto.titulo}
             <span className="ml-2 text-sm font-normal text-muted-foreground">
-              {minhas.length}
+              {todas.length}
             </span>
           </h2>
           <p className="mt-0.5 max-w-lg text-sm text-muted-foreground">
@@ -135,6 +158,28 @@ export function AbilityTab({
           </Button>
         </div>
       </div>
+
+      {poderes && (
+        <div className="flex flex-wrap gap-1.5 border-b border-border pb-3">
+          {abas.map((g) => (
+            <button
+              key={g}
+              type="button"
+              onClick={() => setGrupo(g)}
+              className={
+                grupo === g
+                  ? "rounded-full border border-primary bg-primary/15 px-3 py-1 text-sm text-primary"
+                  : "rounded-full border border-border px-3 py-1 text-sm text-muted-foreground hover:text-foreground"
+              }
+            >
+              {g === "Bênção" ? "Bênçãos" : g}
+              <span className="ml-1.5 text-xs opacity-70">
+                {contagem.get(g) ?? 0}
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
 
       <AbilityList
         abilities={minhas}
@@ -164,7 +209,8 @@ export function AbilityTab({
           open={pickerOpen}
           onOpenChange={setPickerOpen}
           characterId={characterId}
-          jaTenho={minhas.map((ability) => ability.name)}
+          jaTenho={todas.map((ability) => ability.name)}
+          grupoInicial={poderes && grupo !== "Outros" ? grupo : undefined}
           onAdded={(ability) => onSaved(ability, true)}
           source={source}
           kind={source === "fluxo" ? "active" : "passive"}
