@@ -7,6 +7,8 @@
  * proprios em qualquer ficha.
  */
 
+import { PERICIAS_KULOG } from "@/lib/kulog";
+
 export type AttributeDef = {
   key: string;
   label: string;
@@ -40,6 +42,8 @@ export type SystemDef = {
   vitals: VitalDef[];
   itemTypes: string[];
   rarities: string[];
+  /** Regras próprias que a ficha aplica além do preset, como as de Kulog. */
+  regras?: "kulog";
 };
 
 const DND_RARITIES = [
@@ -161,7 +165,8 @@ export const SYSTEMS: SystemDef[] = [
     id: "kulog",
     label: "Kulog",
     levelLabel: "Classe, nível, raça e tribo",
-    levelPlaceholder: "Ex: Monge 3 · Humano · Tribo do Lobo",
+    levelPlaceholder: "Ex: Mago Nv 3 · Elfos do Mar · Venomark",
+    regras: "kulog",
     attributes: [
       { key: "for", label: "Força", short: "FOR" },
       { key: "des", label: "Destreza", short: "DES" },
@@ -174,7 +179,6 @@ export const SYSTEMS: SystemDef[] = [
       { key: "vida", label: "Vida", hasMax: true, bar: "bg-rose-500", defaultMax: 20 },
       { key: "mana", label: "Mana", hasMax: true, bar: "bg-sky-500", defaultMax: 10 },
       { key: "chi", label: "Chi", hasMax: true, bar: "bg-amber-500", defaultMax: 10 },
-      { key: "defesa", label: "Defesa", hasMax: false, bar: "bg-emerald-500" },
       { key: "incapacitado", label: "Vezes de incapacitado (de 5)", hasMax: false, bar: "bg-red-700" },
       { key: "xp", label: "XP", hasMax: false, bar: "bg-violet-500" },
       { key: "moedas", label: "Moedas", hasMax: false, bar: "bg-yellow-500" },
@@ -349,6 +353,7 @@ const SKILLS_BY_SYSTEM: Record<string, SkillDef[]> = {
   dnd5e: PERICIAS_DND,
   chamas: PERICIAS_CHAMAS,
   tormenta20: PERICIAS_DND,
+  kulog: PERICIAS_KULOG,
 };
 
 /** Sistema sem lista devolve vazio, e a aba Perícias avisa. */

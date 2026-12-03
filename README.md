@@ -91,6 +91,12 @@ A lista de perícias e o atributo de cada uma vêm do preset do sistema, em
 da ficha **Chamas da Guerra**, com 27 perícias e o atributo Sanidade, extraída
 dos nomes de campo do PDF e do Guia de Perícias da campanha.
 
+O sistema **Kulog** segue o Livro do Jogador de Terras de Kulog e a Expansão
+([`src/lib/kulog.ts`](src/lib/kulog.ts)): 48 perícias, perícia treinada somando
+metade do nível, Defesa no lugar de CA (10 + CON + armadura), dicas de Vida e
+Mana pelo livro, e guias próprios de classes, talentos e, na aba Clã, raças e
+tribos.
+
 ### Quando a mesa inventa um campo
 
 Nenhum preset dá conta de toda mesa, então o personagem carrega os próprios

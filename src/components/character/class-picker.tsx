@@ -23,6 +23,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { apiFetch, apiJson } from "@/lib/client-api";
 import { CLASSES, type ClasseCatalogo, type ClasseFeature } from "@/lib/classes";
+import { CLASSES_KULOG } from "@/lib/kulog";
 import type { AbilityRow } from "@/lib/database.types";
 import { describeEffects, readEffects, type Effects } from "@/lib/effects";
 import { ENGENHOCAS, TIERS, type Engenhoca } from "@/lib/gadgets";
@@ -73,6 +74,7 @@ export function ClassPicker({
   const fila = useRef<Promise<void>>(Promise.resolve());
 
   const pericias = system.skills ?? getSkills(system.id);
+  const lista = system.regras === "kulog" ? CLASSES_KULOG : CLASSES;
   const porNome = new Map(
     existentes.map((ability) => [ability.name.toLowerCase(), ability]),
   );
@@ -306,14 +308,14 @@ export function ClassPicker({
             {vendo === "engenhocas"
               ? "Você tem 3 no nível 1, e mais 3 a cada tier que liberar. Enquanto estiverem com você, estão valendo."
               : classe
-                ? `Dado de vida ${classe.dadoDeVida}. Resistências de ${classe.saves.map((s) => system.attributes.find((a) => a.key === s)?.label ?? s).join(" e ")}.`
+                ? classe.resumo ?? `Dado de vida ${classe.dadoDeVida}. Resistências de ${classe.saves.map((s) => system.attributes.find((a) => a.key === s)?.label ?? s).join(" e ")}.`
                 : "Escolha a classe para ver as habilidades por nível."}
           </DialogDescription>
         </DialogHeader>
 
         {!classe ? (
           <div className="grid flex-1 grid-cols-2 gap-2 overflow-y-auto sm:grid-cols-3">
-            {CLASSES.map((entrada) => (
+            {lista.map((entrada) => (
               <button
                 key={entrada.key}
                 type="button"
@@ -324,7 +326,10 @@ export function ClassPicker({
                   {entrada.nome}
                 </span>
                 <span className="mt-1 block text-[0.7rem] text-muted-foreground">
-                  {entrada.dadoDeVida} · {entrada.features.length} habilidades
+                  {entrada.resumo
+                    ? entrada.resumo.split(".")[0]
+                    : entrada.dadoDeVida}{" "}
+                  · {entrada.features.length} habilidades
                 </span>
               </button>
             ))}

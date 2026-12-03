@@ -118,6 +118,18 @@ export function SheetTab({
 
   const vitalDefs = mergeVitalDefs(system, vitals);
 
+  /** Kulog: Defesa, perícia e medidores seguem o Livro do Jogador. */
+  const kulog = system.regras === "kulog";
+  const modDe = (key: string) =>
+    attributeMod(
+      Number(attributes[key] ?? 0) +
+        sources.reduce(
+          (total, fonte) => total + (fonte.effects.atributos?.[key] ?? 0),
+          0,
+        ),
+    );
+  const defesaLivro = 10 + modDe("con");
+
   async function save() {
     setSaving(true);
     try {
@@ -179,11 +191,18 @@ export function SheetTab({
       </div>
 
       {/* Números do topo da ficha */}
-      <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <section
+        className={cn(
+          "grid grid-cols-2 gap-3",
+          kulog ? "sm:grid-cols-3" : "sm:grid-cols-4",
+        )}
+      >
         {(
           [
-            ["ca_base", "Classe de armadura", "CA"],
-            ["iniciativa_base", "Iniciativa", "INI"],
+            kulog
+              ? (["ca_base", "Defesa", "DEF"] as const)
+              : (["ca_base", "Classe de armadura", "CA"] as const),
+            ["iniciativa_base", "Iniciativa", "INI"] as const,
           ] as const
         ).map(([campo, label, curto]) => (
           <div
@@ -209,6 +228,23 @@ export function SheetTab({
               className="mt-1 h-10 border-0 bg-transparent text-center font-mono !text-2xl shadow-none focus-visible:ring-0"
             />
             <p className="text-[0.7rem] text-muted-foreground">{label}</p>
+            {kulog && campo === "ca_base" && (
+              <button
+                type="button"
+                onClick={() =>
+                  setCombat((current) => ({ ...current, ca_base: defesaLivro }))
+                }
+                className="mt-0.5 text-[0.65rem] text-primary hover:underline"
+                title="10 + modificador de Constituição. Some a armadura (leve dá +2)."
+              >
+                livro: 10 + CON = {defesaLivro} · usar
+              </button>
+            )}
+            {kulog && campo === "iniciativa_base" && (
+              <p className="mt-0.5 text-[0.65rem] text-muted-foreground">
+                1d20 + DES ({formatMod(modDe("des"))})
+              </p>
+            )}
           </div>
         ))}
 
@@ -231,9 +267,17 @@ export function SheetTab({
             }
             className="mt-1 h-10 border-0 bg-transparent text-center font-mono !text-2xl shadow-none focus-visible:ring-0"
           />
-          <p className="text-[0.7rem] text-muted-foreground">Proficiência</p>
+          <p className="text-[0.7rem] text-muted-foreground">
+            {kulog ? "Perícia treinada" : "Proficiência"}
+          </p>
+          {kulog && (
+            <p className="mt-0.5 text-[0.65rem] text-muted-foreground">
+              metade do nível, para baixo
+            </p>
+          )}
         </div>
 
+        {!kulog && (
         <div className="vault-panel rounded-2xl border border-border bg-card p-3 text-center">
           <Label
             htmlFor="ficha-desloc"
@@ -255,6 +299,7 @@ export function SheetTab({
           />
           <p className="text-[0.7rem] text-muted-foreground">Deslocamento</p>
         </div>
+        )}
       </section>
 
       {/* Atributos */}
@@ -351,6 +396,14 @@ export function SheetTab({
       {/* Medidores */}
       <section>
         <h3 className="text-display mb-2 text-base font-semibold">Medidores</h3>
+        {kulog && (
+          <p className="-mt-1 mb-2 text-xs text-muted-foreground">
+            Pelo livro: Vida máxima = (20 + CON × 2) × nível, com o nível 1
+            contando 1,5, ou seja ({20 + modDe("con") * 2} × nível). Mana máxima
+            = modificador do atributo-chave da classe × 5 (Mago ganha +50%). Chi:
+            1 de Mana vale 2 de Chi.
+          </p>
+        )}
         <div className="grid gap-2 sm:grid-cols-2">
           {vitalDefs.map((def) => {
             const valor = readVital(vitals, def);

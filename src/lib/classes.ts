@@ -63,6 +63,8 @@ export type ClasseCatalogo = {
   features: ClasseFeature[];
   /** A classe escolhe de uma lista à parte, como as engenhocas do engenheiro. */
   engenhocas?: boolean;
+  /** Texto curto no lugar de "dado de vida e resistências", para sistemas sem eles. */
+  resumo?: string;
 };
 
 const nada: Effects = {};

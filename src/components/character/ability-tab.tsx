@@ -19,6 +19,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import type { AbilityRow } from "@/lib/database.types";
+import { ORIGENS_KULOG, TALENTOS_KULOG } from "@/lib/kulog";
 import type { SystemDef } from "@/lib/systems";
 
 const TEXTOS = {
@@ -77,6 +78,10 @@ export function AbilityTab({
   const [pickerOpen, setPickerOpen] = useState(false);
 
   const texto = TEXTOS[source];
+  const kulog = system.regras === "kulog";
+  /** Clã só tem guia em Kulog, onde vira raça e tribo. */
+  const temGuia =
+    source === "talento" || source === "classe" || (source === "cla" && kulog);
   const minhas = abilities.filter((ability) => ability.source === source);
 
   return (
@@ -94,7 +99,7 @@ export function AbilityTab({
           </p>
         </div>
         <div className="flex gap-2">
-          {(source === "talento" || source === "classe") && (
+          {temGuia && (
             <Button variant="outline" onClick={() => setPickerOpen(true)}>
               <BookMarked />
               Do guia
@@ -134,13 +139,28 @@ export function AbilityTab({
         onSaved={onSaved}
       />
 
-      {source === "talento" && (
+      {(source === "talento" || (source === "cla" && kulog)) && (
         <TalentPicker
           open={pickerOpen}
           onOpenChange={setPickerOpen}
           characterId={characterId}
           jaTenho={minhas.map((ability) => ability.name)}
           onAdded={(ability) => onSaved(ability, true)}
+          source={source === "cla" ? "cla" : "talento"}
+          catalogo={
+            kulog
+              ? source === "cla"
+                ? ORIGENS_KULOG
+                : TALENTOS_KULOG
+              : undefined
+          }
+          titulo={
+            source === "cla"
+              ? "Raças e tribos de Kulog"
+              : kulog
+                ? "Talentos de Kulog"
+                : "Talentos do guia"
+          }
         />
       )}
 
