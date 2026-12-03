@@ -146,6 +146,8 @@ export const customFieldsSchema = z.object({
       }),
     )
     .max(60),
+  /** Kulog: rank por caminho de poder, ex. { mago: "B", chi: "S" }. */
+  ranks: z.record(z.string().max(40), z.string().max(4)).optional(),
 });
 
 const espacoSchema = z.object({

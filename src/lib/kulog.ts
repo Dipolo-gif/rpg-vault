@@ -1998,3 +1998,96 @@ export const CLASSES_KULOG: ClasseCatalogo[] = [
     "resumo": "Atributo-chave: Destreza. Classe da expansão. O Mestre das Armas dedica sua vida ao domínio das ferramentas de combate. Lâminas, arcos, lanças, machados e armas ainda desconhecidos podem se tornar extensões de seu próprio corpo. Diferente de outras classes, seu poder não está necessariamente em uma técnica específica, mas na capacidade de compreender, adaptar e utilizar diferentes armas com extrema eficiência."
   }
 ] as ClasseCatalogo[];
+
+/* ------------------------------------------------------------------ */
+/* Ranks (Expansão, cap. 8)                                             */
+/* ------------------------------------------------------------------ */
+
+export type RankDef = { rank: string; titulo: string; efeito: string };
+export type CaminhoRank = { key: string; nome: string; resumo: string; ranks: RankDef[] };
+
+/** Do mais alto para o mais baixo, como no livro. O Mestre pode alterar qualquer rank. */
+export const RANKS_KULOG: CaminhoRank[] = [
+  {
+    key: "mago",
+    nome: "Mago",
+    resumo:
+      "Só um Mago Supremo nomeia o rank. Cada rank acrescenta dados extras às magias (uma Bola de Fogo de 5d8 ganha os dados do rank).",
+    ranks: [
+      { rank: "SSS", titulo: "Mago Supremo", efeito: "+5 dados e dano full permanente" },
+      { rank: "SS", titulo: "Alto Mago", efeito: "+3 dados e +50% de bônus" },
+      { rank: "S", titulo: "Arquimago", efeito: "+3 dados e 1 garantia de dano full" },
+      { rank: "A", titulo: "Mestre Arcano", efeito: "+2 dados e 1 reroll de dano" },
+      { rank: "B", titulo: "Mago Especialista", efeito: "+2 dados" },
+      { rank: "C", titulo: "Adepto de Mago", efeito: "+1 dado e 25% de bônus de mana" },
+      { rank: "D", titulo: "Mago Aprendiz", efeito: "0 dados" },
+      { rank: "E", titulo: "Iniciado Arcano", efeito: "0 dados" },
+    ],
+  },
+  {
+    key: "cavaleiro_ataque",
+    nome: "Cavaleiro de ataque (bárbaro)",
+    resumo:
+      "Converte parte da Defesa em dados extras de dano na habilidade escolhida. Ex.: com 20 de Defesa, 10% vira 2 dados de dano.",
+    ranks: [
+      { rank: "SSS", titulo: "Cavaleiro Supremo", efeito: "100% da Defesa em dano" },
+      { rank: "SS", titulo: "Alto Cavaleiro", efeito: "75% da Defesa em dano" },
+      { rank: "S", titulo: "Cavaleiro Arcano", efeito: "50% da Defesa em dano" },
+      { rank: "A", titulo: "Mestre Cavaleiro", efeito: "25% da Defesa em dano" },
+      { rank: "B", titulo: "Veterano", efeito: "20% da Defesa em dano" },
+      { rank: "C", titulo: "Cavaleiro", efeito: "10% da Defesa em dano" },
+      { rank: "D", titulo: "Escudeiro", efeito: "—" },
+      { rank: "E", titulo: "Aprendiz de Guerreiro", efeito: "—" },
+      { rank: "F", titulo: "Recruta", efeito: "—" },
+    ],
+  },
+  {
+    key: "cavaleiro_defesa",
+    nome: "Cavaleiro de defesa",
+    resumo:
+      "Causa uma porcentagem a menos de dano e ganha essa porcentagem em Defesa e Vida. Ex.: uma habilidade de 50 de dano com −10% causa 45.",
+    ranks: [
+      { rank: "SSS", titulo: "Cavaleiro Supremo", efeito: "100% do dano em troca da habilidade Bastião da Humanidade" },
+      { rank: "SS", titulo: "Alto Cavaleiro", efeito: "50% do dano em Defesa e Vida" },
+      { rank: "S", titulo: "Cavaleiro Arcano", efeito: "25% do dano em Defesa e Vida" },
+      { rank: "A", titulo: "Mestre Cavaleiro", efeito: "25% do dano em Defesa" },
+      { rank: "B", titulo: "Veterano", efeito: "20% do dano em Defesa e Vida" },
+      { rank: "C", titulo: "Cavaleiro", efeito: "10% do dano em Defesa" },
+      { rank: "D", titulo: "Escudeiro", efeito: "—" },
+      { rank: "E", titulo: "Aprendiz de Guerreiro", efeito: "—" },
+      { rank: "F", titulo: "Recruta", efeito: "—" },
+    ],
+  },
+  {
+    key: "espadachim",
+    nome: "Espadachim",
+    resumo: "Velocidade e eficiência em combate; fica mais letal a cada rank.",
+    ranks: [
+      { rank: "SSS", titulo: "Espadachim Supremo", efeito: "Deus da Lâmina: 10 ataques com acerto garantido (1 uso por descanso)" },
+      { rank: "SS", titulo: "Santo da Espada", efeito: "Dança das Mil Lâminas: ao acertar, causa 5 acertos simultâneos (1 uso por descanso)" },
+      { rank: "S", titulo: "Mestre da Espada", efeito: "Corte Instantâneo: acerto garantido com dano full (1 uso por descanso)" },
+      { rank: "A", titulo: "Grão-Espadachim", efeito: "Ataque duplo em cada ataque; a Infusão dura 3 turnos" },
+      { rank: "B", titulo: "Espadachim Veterano", efeito: "Seus ataques têm vantagem" },
+      { rank: "C", titulo: "Espadachim", efeito: "10% de bônus de acerto nos ataques" },
+      { rank: "D", titulo: "Discípulo da Lâmina", efeito: "Infusão: imbui magias na lâmina para fortalecer o ataque" },
+      { rank: "E", titulo: "Aprendiz da Espada", efeito: "—" },
+      { rank: "F", titulo: "Iniciado da Lâmina", efeito: "—" },
+    ],
+  },
+  {
+    key: "chi",
+    nome: "Chi",
+    resumo: "Fortalecem corpo, mente e espírito com o próprio Chi.",
+    ranks: [
+      { rank: "SSS", titulo: "Soberano do Chi", efeito: "Imperador: desativa o Estado de Chi do oponente (3 usos por descanso)" },
+      { rank: "SS", titulo: "Santo do Chi", efeito: "Por 5 turnos não consome pontos de Chi" },
+      { rank: "S", titulo: "Mestre do Chi", efeito: "+50% de dano nos golpes de Chi" },
+      { rank: "A", titulo: "Grão-Lutador", efeito: "Desperta o Chi uma segunda vez por descanso longo, com pontos cheios" },
+      { rank: "B", titulo: "Especialista do Chi", efeito: "+20% de pontos de Chi" },
+      { rank: "C", titulo: "Adepto do Chi", efeito: "+10% de pontos de Chi" },
+      { rank: "D", titulo: "Discípulo do Chi", efeito: "—" },
+      { rank: "E", titulo: "Iniciado no Chi", efeito: "—" },
+      { rank: "F", titulo: "Não desperto", efeito: "—" },
+    ],
+  },
+];

@@ -39,6 +39,7 @@ import {
   type SystemDef,
 } from "@/lib/systems";
 import { mergeVitalDefs, readVital, vitalPercent } from "@/lib/vitals";
+import { RANKS_KULOG } from "@/lib/kulog";
 import { cn } from "@/lib/utils";
 
 const CORES: Record<SkillState, string> = {
@@ -392,6 +393,65 @@ export function SheetTab({
           })}
         </div>
       </section>
+
+      {kulog && (
+        <section>
+          <div className="mb-2 flex flex-wrap items-baseline gap-2">
+            <h3 className="text-display text-base font-semibold">Ranks</h3>
+            <p className="text-xs text-muted-foreground">
+              de F a SSS em cada caminho. O Mestre pode alterar qualquer rank.
+            </p>
+          </div>
+          <div className="grid gap-2 sm:grid-cols-2">
+            {RANKS_KULOG.map((caminho) => {
+              const atual = custom.ranks?.[caminho.key] ?? "";
+              const def = caminho.ranks.find((r) => r.rank === atual);
+              return (
+                <div
+                  key={caminho.key}
+                  className={cn(
+                    "rounded-xl border border-border bg-card p-3",
+                    def && "border-primary/40",
+                  )}
+                >
+                  <div className="flex items-center gap-2">
+                    <span className="mr-auto text-sm">{caminho.nome}</span>
+                    <select
+                      value={atual}
+                      aria-label={`Rank de ${caminho.nome}`}
+                      onChange={(event) =>
+                        setCustom((current) => {
+                          const ranks = { ...(current.ranks ?? {}) };
+                          if (event.target.value) ranks[caminho.key] = event.target.value;
+                          else delete ranks[caminho.key];
+                          return { ...current, ranks };
+                        })
+                      }
+                      className="h-8 rounded-md border border-border bg-background px-2 font-mono text-sm"
+                    >
+                      <option value="">—</option>
+                      {caminho.ranks.map((r) => (
+                        <option key={r.rank} value={r.rank}>
+                          {r.rank} · {r.titulo}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <p className="mt-1.5 text-xs text-muted-foreground">
+                    {def ? (
+                      <>
+                        <b className="text-foreground">{def.titulo}:</b> {def.efeito}
+                      </>
+                    ) : (
+                      caminho.resumo
+                    )}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       {/* Medidores */}
       <section>

@@ -378,6 +378,8 @@ export function getSkills(systemId: string | null | undefined): SkillDef[] {
 export type CustomFields = {
   attributes: AttributeDef[];
   skills: SkillDef[];
+  /** Kulog: rank em cada caminho de poder. */
+  ranks?: Record<string, string>;
 };
 
 export const EMPTY_CUSTOM: CustomFields = { attributes: [], skills: [] };
@@ -391,6 +393,9 @@ export function readCustom(raw: unknown): CustomFields {
     skills: Array.isArray(value.skills)
       ? value.skills.filter((s) => s?.key && s?.label && s?.attribute)
       : [],
+    ...(value.ranks && typeof value.ranks === "object"
+      ? { ranks: value.ranks }
+      : {}),
   };
 }
 
