@@ -5233,13 +5233,193 @@ export const PODERES_KULOG: ItemGuia[] = [
     "selo": "Bênção"
   },
   {
-    "key": "kulog_materializacao",
-    "nome": "Materialização da Mana",
+    "key": "kulog_mat_regras",
+    "nome": "Materialização da Mana: regras",
     "fonte": "campanha",
     "requisito": null,
-    "texto": "A Materialização da Mana é uma técnica que permite transformar a própria Mana em matéria temporária. Diferente da magia convencional, que utiliza Mana para produzir efeitos, a Materialização cria algo físico que permanece existindo enquanto o usuário consegue sustentar sua energia. A técnica é especialmente conhecida entre os guerreiros de Quin- Hua, onde é utilizada para criar armas, escudos e armaduras diretamente a partir da Mana. Uma pessoa experiente pode moldar a energia de acordo com sua necessidade, criando equipamentos diferentes para cada situação. Toda Materialização possui uma duração máxima de 3 turnos. Quando esse período termina, a matéria criada desaparece, independentemente de quantos pontos de vida ela ainda possua. A quantidade de Mana utilizada determina a força da materialização. Pessoas do dia a dia conseguem materializar a mana de forma simples para ajudar em tarefas comuns! Modo Arma No Modo Arma, o usuário transforma sua Mana em uma arma física. A forma pode variar de acordo com sua vontade e treinamento: espadas, lanças, machados, martelos, arcos ou outras armas podem ser criadas. Uma materialização básica utiliza 5 pontos de Mana e causa 4d12 de dano por turno enquanto permanecer ativa. Ao utilizar 10 pontos de Mana, a arma passa a causar 8d20 de dano por turno. O usuário também pode investir 1 ponto Mana adicional para modificar a arma e escolher um efeito para incorporar à materialização. Além de conceder o efeito escolhido, cada ponto adicional aumenta o dano da arma em 1d12 por turno enquanto ela permanecer materializada. Os efeitos podem representar diferentes propriedades e o dano e efeitos são de decisão exclusivamente do mestre! Chamas: os ataques passam a causar dano de fogo e podem incendiar objetos ou criaturas atingidas. Gelo: os ataques passam a causar dano de gelo e podem reduzir a movimentação do alvo. Eletricidade: os ataques passam a causar dano elétrico e podem atingir ou afetar criaturas próximas. Veneno: os ataques passam a carregar uma propriedade venenosa, podendo intoxicar o alvo. Vampirismo: parte do dano causado pode ser convertida em recuperação de vida para o usuário. Vento: os ataques recebem propriedades de corte e podem empurrar o alvo. Terra: os ataques tornam-se mais pesados e capazes de causar grande impacto físico. Luz: a arma passa a emitir energia luminosa e pode afetar criaturas vulneráveis à luz. Sombras: a arma pode envolver-se em energia sombria e dificultar a percepção do usuário ou de seus ataques. Esses são apenas exemplos de propriedades que podem ser incorporadas. A natureza exata de uma propriedade pode variar conforme a forma da arma e a criatividade do jogador. Modo Defesa A Materialização também pode ser utilizada para criar equipamentos defensivos. Nesse caso, a Mana é transformada em um Escudo de Mana ou em uma Armadura de Mana. Escudo de Mana: Um escudo básico utiliza 5 pontos de Mana e possui 80 pontos de vida e uma versão mais poderosa utiliza 10 pontos de Mana e possui 200 pontos de vida. O escudo recebe o dano no lugar do usuário enquanto possuir pontos de vida. Quando seus pontos de vida chegam a 0, a materialização é destruída. O usuário também pode gastar 1 ponto de Mana para recuperar 20% dos pontos de vida máximos do escudo. O escudo permanece materializado durante os mesmos 3 turnos da técnica. Armadura de Mana: A Armadura de Mana transforma a energia do usuário em uma proteção que envolve seu corpo. Uma armadura básica utiliza 5 pontos de Mana, possui 100 pontos de vida e concede +4 de Defesa durante os 3 turnos de duração e uma versão de 10 pontos de Mana possui 200 pontos de vida e concede +5 de Defesa. A armadura pode receber Mana adicional para aumentar sua capacidade defensiva. A cada 3 pontos de Mana adicionais, a armadura recebe: +1 de Defesa +50 pontos de vida Dessa forma, um guerreiro pode decidir entre utilizar uma quantidade moderada de Mana para criar uma proteção equilibrada ou investir uma quantidade muito maior para criar uma armadura extremamente resistente. Os pontos de vida da armadura representam a quantidade de energia materializada que ainda consegue proteger o usuário. Quando chegam a 0, a proteção é destruída, mas a duração original da técnica continua sendo de 3 turnos. Ataque e Defesa Simultâneos No início do desenvolvimento dessa técnica, a Materialização da Mana exige que o usuário escolha entre ataque ou defesa. A Mana precisa ser concentrada em uma única forma para que ela permaneça estável. Entretanto, guerreiros que alcançam níveis elevados de domínio conseguem superar essa limitação. Os mais experientes tornam-se capazes de materializar uma arma e uma defesa simultaneamente, mantendo uma arma de Mana em uma mão enquanto utilizam um escudo ou uma armadura de Mana.",
+    "texto": "Transforma a própria Mana em matéria temporária: armas, escudos e armaduras (técnica conhecida entre os guerreiros de Quin-Hua). Dura no máximo 3 turnos; ao fim desaparece, mesmo com pontos de vida sobrando. Quanto mais Mana, mais forte. No começo é preciso escolher entre ataque OU defesa.",
     "effects": {},
     "avisos": [],
-    "selo": "Materialização"
+    "selo": "Materialização · regra"
+  },
+  {
+    "key": "kulog_mat_arma",
+    "nome": "Arma de Mana",
+    "fonte": "campanha",
+    "requisito": null,
+    "texto": "Modo Arma. Cria uma arma física à sua escolha (espada, lança, machado, martelo, arco...).  Custo: 5 de Mana.  Dano: 4d12 por turno enquanto estiver ativa.  Dura no máximo 3 turnos; ao fim desaparece, mesmo com pontos de vida sobrando.",
+    "effects": {},
+    "avisos": [],
+    "selo": "Materialização · 5 Mana"
+  },
+  {
+    "key": "kulog_mat_arma_maior",
+    "nome": "Arma de Mana poderosa",
+    "fonte": "campanha",
+    "requisito": null,
+    "texto": "Modo Arma, versão forte.  Custo: 10 de Mana.  Dano: 8d20 por turno enquanto estiver ativa.  Dura no máximo 3 turnos; ao fim desaparece, mesmo com pontos de vida sobrando.",
+    "effects": {},
+    "avisos": [],
+    "selo": "Materialização · 10 Mana"
+  },
+  {
+    "key": "kulog_mat_prop_chamas",
+    "nome": "Arma de Mana: Chamas",
+    "fonte": "campanha",
+    "requisito": null,
+    "texto": "Propriedade para a Arma de Mana.  Custo: +1 de Mana por propriedade.  Efeito: dano de fogo; pode incendiar objetos ou criaturas atingidas.  Cada ponto extra também soma +1d12 de dano por turno. O dano e o efeito exatos são decididos pelo Mestre.",
+    "effects": {},
+    "avisos": [],
+    "selo": "Materialização · +1 Mana"
+  },
+  {
+    "key": "kulog_mat_prop_gelo",
+    "nome": "Arma de Mana: Gelo",
+    "fonte": "campanha",
+    "requisito": null,
+    "texto": "Propriedade para a Arma de Mana.  Custo: +1 de Mana por propriedade.  Efeito: dano de gelo; pode reduzir a movimentação do alvo.  Cada ponto extra também soma +1d12 de dano por turno. O dano e o efeito exatos são decididos pelo Mestre.",
+    "effects": {},
+    "avisos": [],
+    "selo": "Materialização · +1 Mana"
+  },
+  {
+    "key": "kulog_mat_prop_eletricidade",
+    "nome": "Arma de Mana: Eletricidade",
+    "fonte": "campanha",
+    "requisito": null,
+    "texto": "Propriedade para a Arma de Mana.  Custo: +1 de Mana por propriedade.  Efeito: dano elétrico; pode atingir ou afetar criaturas próximas.  Cada ponto extra também soma +1d12 de dano por turno. O dano e o efeito exatos são decididos pelo Mestre.",
+    "effects": {},
+    "avisos": [],
+    "selo": "Materialização · +1 Mana"
+  },
+  {
+    "key": "kulog_mat_prop_veneno",
+    "nome": "Arma de Mana: Veneno",
+    "fonte": "campanha",
+    "requisito": null,
+    "texto": "Propriedade para a Arma de Mana.  Custo: +1 de Mana por propriedade.  Efeito: propriedade venenosa; pode intoxicar o alvo.  Cada ponto extra também soma +1d12 de dano por turno. O dano e o efeito exatos são decididos pelo Mestre.",
+    "effects": {},
+    "avisos": [],
+    "selo": "Materialização · +1 Mana"
+  },
+  {
+    "key": "kulog_mat_prop_vampirismo",
+    "nome": "Arma de Mana: Vampirismo",
+    "fonte": "campanha",
+    "requisito": null,
+    "texto": "Propriedade para a Arma de Mana.  Custo: +1 de Mana por propriedade.  Efeito: parte do dano vira recuperação de Vida para você.  Cada ponto extra também soma +1d12 de dano por turno. O dano e o efeito exatos são decididos pelo Mestre.",
+    "effects": {},
+    "avisos": [],
+    "selo": "Materialização · +1 Mana"
+  },
+  {
+    "key": "kulog_mat_prop_vento",
+    "nome": "Arma de Mana: Vento",
+    "fonte": "campanha",
+    "requisito": null,
+    "texto": "Propriedade para a Arma de Mana.  Custo: +1 de Mana por propriedade.  Efeito: propriedade de corte; pode empurrar o alvo.  Cada ponto extra também soma +1d12 de dano por turno. O dano e o efeito exatos são decididos pelo Mestre.",
+    "effects": {},
+    "avisos": [],
+    "selo": "Materialização · +1 Mana"
+  },
+  {
+    "key": "kulog_mat_prop_terra",
+    "nome": "Arma de Mana: Terra",
+    "fonte": "campanha",
+    "requisito": null,
+    "texto": "Propriedade para a Arma de Mana.  Custo: +1 de Mana por propriedade.  Efeito: ataques mais pesados, de grande impacto físico.  Cada ponto extra também soma +1d12 de dano por turno. O dano e o efeito exatos são decididos pelo Mestre.",
+    "effects": {},
+    "avisos": [],
+    "selo": "Materialização · +1 Mana"
+  },
+  {
+    "key": "kulog_mat_prop_luz",
+    "nome": "Arma de Mana: Luz",
+    "fonte": "campanha",
+    "requisito": null,
+    "texto": "Propriedade para a Arma de Mana.  Custo: +1 de Mana por propriedade.  Efeito: emite energia luminosa; afeta criaturas vulneráveis à luz.  Cada ponto extra também soma +1d12 de dano por turno. O dano e o efeito exatos são decididos pelo Mestre.",
+    "effects": {},
+    "avisos": [],
+    "selo": "Materialização · +1 Mana"
+  },
+  {
+    "key": "kulog_mat_prop_sombras",
+    "nome": "Arma de Mana: Sombras",
+    "fonte": "campanha",
+    "requisito": null,
+    "texto": "Propriedade para a Arma de Mana.  Custo: +1 de Mana por propriedade.  Efeito: envolve a arma em energia sombria; dificulta perceber você ou seus ataques.  Cada ponto extra também soma +1d12 de dano por turno. O dano e o efeito exatos são decididos pelo Mestre.",
+    "effects": {},
+    "avisos": [],
+    "selo": "Materialização · +1 Mana"
+  },
+  {
+    "key": "kulog_mat_escudo",
+    "nome": "Escudo de Mana",
+    "fonte": "campanha",
+    "requisito": null,
+    "texto": "Modo Defesa.  Custo: 5 de Mana.  Vida do escudo: 80.  Recebe o dano no seu lugar enquanto tiver vida; em 0, é destruído.  Dura no máximo 3 turnos; ao fim desaparece, mesmo com pontos de vida sobrando.",
+    "effects": {},
+    "avisos": [],
+    "selo": "Materialização · 5 Mana"
+  },
+  {
+    "key": "kulog_mat_escudo_maior",
+    "nome": "Escudo de Mana poderoso",
+    "fonte": "campanha",
+    "requisito": null,
+    "texto": "Modo Defesa, versão forte.  Custo: 10 de Mana.  Vida do escudo: 200.  Recebe o dano no seu lugar enquanto tiver vida; em 0, é destruído.  Dura no máximo 3 turnos; ao fim desaparece, mesmo com pontos de vida sobrando.",
+    "effects": {},
+    "avisos": [],
+    "selo": "Materialização · 10 Mana"
+  },
+  {
+    "key": "kulog_mat_escudo_reparo",
+    "nome": "Reparar Escudo de Mana",
+    "fonte": "campanha",
+    "requisito": null,
+    "texto": "Custo: 1 de Mana.  Recupera 20% da vida máxima do Escudo de Mana.",
+    "effects": {},
+    "avisos": [],
+    "selo": "Materialização · 1 Mana"
+  },
+  {
+    "key": "kulog_mat_armadura",
+    "nome": "Armadura de Mana",
+    "fonte": "campanha",
+    "requisito": null,
+    "texto": "Modo Defesa. Envolve o seu corpo.  Custo: 5 de Mana.  Vida da armadura: 100.  Defesa: +4.  Em 0 de vida a proteção some, mas a técnica segue contando os 3 turnos.",
+    "effects": {},
+    "avisos": [],
+    "selo": "Materialização · 5 Mana"
+  },
+  {
+    "key": "kulog_mat_armadura_maior",
+    "nome": "Armadura de Mana poderosa",
+    "fonte": "campanha",
+    "requisito": null,
+    "texto": "Modo Defesa, versão forte.  Custo: 10 de Mana.  Vida da armadura: 200.  Defesa: +5.  Em 0 de vida a proteção some, mas a técnica segue contando os 3 turnos.",
+    "effects": {},
+    "avisos": [],
+    "selo": "Materialização · 10 Mana"
+  },
+  {
+    "key": "kulog_mat_armadura_reforco",
+    "nome": "Reforçar Armadura de Mana",
+    "fonte": "campanha",
+    "requisito": null,
+    "texto": "Custo: +3 de Mana, quantas vezes quiser.  Cada reforço dá +1 de Defesa e +50 de vida à Armadura de Mana.",
+    "effects": {},
+    "avisos": [],
+    "selo": "Materialização · +3 Mana"
+  },
+  {
+    "key": "kulog_mat_simultaneo",
+    "nome": "Ataque e Defesa Simultâneos",
+    "fonte": "campanha",
+    "requisito": null,
+    "texto": "Domínio avançado da Materialização: manter uma Arma de Mana e, ao mesmo tempo, um Escudo ou uma Armadura de Mana. Iniciantes precisam escolher um só (ataque ou defesa) para a Mana ficar estável.",
+    "effects": {},
+    "avisos": [],
+    "selo": "Materialização · avançado"
   }
 ];

@@ -190,9 +190,15 @@ export function TalentPicker({
                   </div>
                 )}
 
-                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                  {talento.texto}
-                </p>
+                {/* Espaço duplo separa partes do texto: custo, efeito, duração. */}
+                <div className="mt-2 space-y-1 text-xs leading-relaxed text-muted-foreground">
+                  {talento.texto
+                    .split(/\s{2,}/)
+                    .filter(Boolean)
+                    .map((trecho, i) => (
+                      <p key={i}>{trecho}</p>
+                    ))}
+                </div>
 
                 {talento.avisos.map((aviso) => (
                   <p
