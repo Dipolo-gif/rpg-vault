@@ -156,6 +156,33 @@ export const SYSTEMS: SystemDef[] = [
     rarities: ["Trivial", "Incomum", "Raro", "Único"],
   },
   {
+    // Ficha de papel da mesa: atributos de D&D, Defesa, Vida, Mana e Chi,
+    // raça e tribo no cabeçalho e cinco marcas de "vezes de incapacitado".
+    id: "kulog",
+    label: "Kulog",
+    levelLabel: "Classe, nível, raça e tribo",
+    levelPlaceholder: "Ex: Monge 3 · Humano · Tribo do Lobo",
+    attributes: [
+      { key: "for", label: "Força", short: "FOR" },
+      { key: "des", label: "Destreza", short: "DES" },
+      { key: "con", label: "Constituição", short: "CON" },
+      { key: "int", label: "Inteligência", short: "INT" },
+      { key: "sab", label: "Sabedoria", short: "SAB" },
+      { key: "car", label: "Carisma", short: "CAR" },
+    ],
+    vitals: [
+      { key: "vida", label: "Vida", hasMax: true, bar: "bg-rose-500", defaultMax: 20 },
+      { key: "mana", label: "Mana", hasMax: true, bar: "bg-sky-500", defaultMax: 10 },
+      { key: "chi", label: "Chi", hasMax: true, bar: "bg-amber-500", defaultMax: 10 },
+      { key: "defesa", label: "Defesa", hasMax: false, bar: "bg-emerald-500" },
+      { key: "incapacitado", label: "Vezes de incapacitado (de 5)", hasMax: false, bar: "bg-red-700" },
+      { key: "xp", label: "XP", hasMax: false, bar: "bg-violet-500" },
+      { key: "moedas", label: "Moedas", hasMax: false, bar: "bg-yellow-500" },
+    ],
+    itemTypes: ["Arma", "Armadura", "Equipamento", "Consumível", "Tesouro", "Relíquia"],
+    rarities: DND_RARITIES,
+  },
+  {
     id: "generico",
     label: "Genérico / outro sistema",
     levelLabel: "Nível ou ocupação",
