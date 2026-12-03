@@ -181,7 +181,10 @@ export const SYSTEMS: SystemDef[] = [
       { key: "chi", label: "Chi", hasMax: true, bar: "bg-amber-500", defaultMax: 10 },
       { key: "incapacitado", label: "Vezes de incapacitado (de 5)", hasMax: false, bar: "bg-red-700" },
       { key: "xp", label: "XP", hasMax: false, bar: "bg-violet-500" },
-      { key: "moedas", label: "Moedas", hasMax: false, bar: "bg-yellow-500" },
+      // Todo personagem começa com 10 de prata e 2 de ouro (Livro do Jogador, 12.10).
+      { key: "platina", label: "Moedas de platina", hasMax: false, bar: "bg-slate-300" },
+      { key: "ouro", label: "Moedas de ouro", hasMax: false, bar: "bg-yellow-500" },
+      { key: "prata", label: "Moedas de prata", hasMax: false, bar: "bg-zinc-400" },
     ],
     itemTypes: ["Arma", "Armadura", "Equipamento", "Consumível", "Tesouro", "Relíquia"],
     rarities: DND_RARITIES,
