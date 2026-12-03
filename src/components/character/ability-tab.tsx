@@ -77,8 +77,17 @@ export function AbilityTab({
   const [pendingDelete, setPendingDelete] = useState<AbilityRow | null>(null);
   const [pickerOpen, setPickerOpen] = useState(false);
 
-  const texto = TEXTOS[source];
   const kulog = system.regras === "kulog";
+  const texto =
+    kulog && source === "cla"
+      ? {
+          titulo: "Raça e Tribo",
+          descricao:
+            "O Fortalecimento Racial e a Característica Tribal do personagem. Use \"Do guia\" para escolher entre as raças e tribos de Kulog.",
+          botao: "Adicionar à mão",
+          vazio: "Nenhuma raça ou tribo ainda.",
+        }
+      : TEXTOS[source];
   /** Clã só tem guia em Kulog, onde vira raça e tribo. */
   const temGuia =
     source === "talento" || source === "classe" || (source === "cla" && kulog);
