@@ -18,6 +18,7 @@ import { toast } from "sonner";
 import { AbilityTab } from "@/components/character/ability-tab";
 import { CharacterHero } from "@/components/character/character-hero";
 import { CombatTab } from "@/components/character/combat-tab";
+import { KulogCombatTab } from "@/components/character/kulog-combat-tab";
 import { GalleryTab } from "@/components/character/gallery-tab";
 import { InventoryTab } from "@/components/character/inventory-tab";
 import { LoreTab } from "@/components/character/lore-tab";
@@ -301,6 +302,16 @@ export function CharacterWorkspace({
           </TabsContent>
 
           <TabsContent value="combate">
+            {system.regras === "kulog" ? (
+              <KulogCombatTab
+                characterId={character.id}
+                system={system}
+                stats={stats}
+                onStatsChange={setStats}
+                items={items}
+                abilities={abilities}
+              />
+            ) : (
             <CombatTab
               characterId={character.id}
               system={system}
@@ -309,6 +320,7 @@ export function CharacterWorkspace({
               items={items}
               abilities={abilities}
             />
+            )}
           </TabsContent>
 
           <TabsContent value="inventario">
