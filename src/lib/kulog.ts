@@ -5471,6 +5471,8 @@ export function custoDoPoder(texto: string | null | undefined): CustoPoder | nul
 }
 
 export type BonusPoder = {
+  /** "Escolha uma arma" ou "contra um alvo": o bônus vale num modo de ataque só dele. */
+  porArma: boolean;
   /** Dados que somam ao golpe, como "+2d4 de dano de Fogo nos ataques". */
   dano: { dados: string; tipo: string }[];
   acerto: number;
@@ -5479,15 +5481,16 @@ export type BonusPoder = {
   proprio: { dados: string; tipo: string } | null;
 };
 
-const PALAVRA_SEM_TIPO = new Set(["em", "no", "nos", "na", "nas", "por", "ao", "aos", "e", "a", "o"]);
+const PALAVRA_SEM_TIPO = new Set(["em", "no", "nos", "na", "nas", "por", "ao", "aos", "e", "a", "o", "contra", "até", "para", "durante", "adicional"]);
 
 /** Lê do texto os bônus que dá para somar sozinho quando o poder está ligado. */
 export function bonusDoTexto(texto: string | null | undefined): BonusPoder {
-  const r: BonusPoder = { dano: [], acerto: 0, defesa: 0, proprio: null };
+  const r: BonusPoder = { porArma: false, dano: [], acerto: 0, defesa: 0, proprio: null };
   if (!texto) return r;
   const t = texto.replace(/\s+/g, " ");
+  r.porArma = /escolha uma arma|contra um alvo/i.test(t);
 
-  for (const m of t.matchAll(/\+\s?(\d+d\d+)\s+de\s+dano(?:\s+(?:de\s+)?([A-Za-zÀ-ú]+))?/gi)) {
+  for (const m of t.matchAll(/(?:\+\s?|adiciona\s+\+?|b[oô]nus\s+de\s+\+?)(\d+d\d+)\s+(?:b[oô]nus\s+)?de\s+dano(?:\s+(?:de\s+)?([A-Za-zÀ-ú]+))?/gi)) {
     const tipo = m[2] && !PALAVRA_SEM_TIPO.has(m[2].toLowerCase()) ? m[2].toLowerCase() : "";
     r.dano.push({ dados: m[1].toLowerCase(), tipo });
   }

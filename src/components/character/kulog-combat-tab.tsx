@@ -96,6 +96,8 @@ export function KulogCombatTab({
   const [turnosChi, setTurnosChi] = useState(0);
   /** Pontos de Chi convertidos em dados para o próximo golpe. */
   const [dadosChi, setDadosChi] = useState(0);
+  /** Modo de ataque de um poder "escolha uma arma", como a Maestria Armada. */
+  const [modoPoder, setModoPoder] = useState<string | null>(null);
 
   const dirty =
     JSON.stringify(combat) !== JSON.stringify(readCombat(stats.combat));
@@ -136,6 +138,7 @@ export function KulogCombatTab({
             acerto: typeof efeitos.acerto === "number" ? 0 : lido.acerto,
             defesa: typeof efeitos.ca === "number" ? 0 : lido.defesa,
             proprio: lido.proprio,
+            porArma: lido.porArma,
           };
         }),
     [abilities],
@@ -155,11 +158,16 @@ export function KulogCombatTab({
 
   /* ---------------- números ---------------- */
 
+  const especiais = ligados.filter((l) => l.porArma);
+  const especial = especiais.find((l) => l.id === modoPoder) ?? null;
+  /** Bônus que valem agora: os gerais, mais o do modo especial escolhido. */
+  const valendo = ligados.filter((l) => !l.porArma || l.id === especial?.id);
+
   const somaFontes = (campo: "acerto" | "ca") => [
     ...fontes
       .filter((f) => typeof f.effects[campo] === "number")
       .map((f) => ({ label: f.label, valor: f.effects[campo] as number })),
-    ...ligados
+    ...valendo
       .filter((l) => (campo === "ca" ? l.defesa : l.acerto) !== 0)
       .map((l) => ({
         label: l.nome,
@@ -197,7 +205,7 @@ export function KulogCombatTab({
         .filter((p) => p.dados?.trim())
         .map((p) => ({ label: f.label, dados: p.dados })),
     ),
-    ...ligados.flatMap((l) =>
+    ...valendo.flatMap((l) =>
       l.dano.map((p) => ({
         label: `${l.nome}${p.tipo ? ` (${p.tipo})` : ""}`,
         dados: p.dados,
@@ -363,6 +371,11 @@ export function KulogCombatTab({
             </span>
           </div>
           <p className="mt-2 text-xs text-muted-foreground">
+            {especial && (
+              <span className="mr-1 text-amber-300">
+                ⚔ {especial.nome.replace(/^.+?\d+:\s*/, "")} ·
+              </span>
+            )}
             {modo.ajuda} {formatMod(mod(modo.key))}
             {combat.acerto_base !== 0 && ` · bônus ${formatMod(combat.acerto_base)}`}
             {acertoFontes.map((f) => ` · ${f.label} ${formatMod(f.valor)}`).join("")}
@@ -522,6 +535,37 @@ export function KulogCombatTab({
             </button>
           ))}
         </div>
+        {especiais.length > 0 && (
+          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+            <span className="text-xs text-muted-foreground">Modos de poder:</span>
+            {especiais.map((l) => (
+              <button
+                key={l.id}
+                type="button"
+                onClick={() => setModoPoder((atual) => (atual === l.id ? null : l.id))}
+                className={cn(
+                  "rounded-full border px-3 py-1 text-sm",
+                  especial?.id === l.id
+                    ? "border-amber-500 bg-amber-500/15 text-amber-300"
+                    : "border-amber-500/40 text-amber-300/80 hover:text-amber-200",
+                )}
+              >
+                ⚔ {l.nome.replace(/^.+?\d+:\s*/, "")}
+                <span className="ml-1.5 font-mono text-xs opacity-80">
+                  {[
+                    l.acerto && `${formatMod(l.acerto)} acerto`,
+                    ...l.dano.map((d) => `+${d.dados}`),
+                  ]
+                    .filter(Boolean)
+                    .join(" ")}
+                </span>
+              </button>
+            ))}
+            <span className="text-[0.7rem] text-muted-foreground">
+              vale só para a arma ou o alvo escolhido; clique de novo para sair
+            </span>
+          </div>
+        )}
         <div className="mt-2 flex items-center gap-2">
           <span className="text-xs text-muted-foreground">Bônus de acerto</span>
           <Input
@@ -542,7 +586,14 @@ export function KulogCombatTab({
       {/* Dano */}
       <section className="vault-panel rounded-2xl border border-primary/40 bg-card p-4">
         <div className="flex flex-wrap items-center gap-2">
-          <h3 className="text-display mr-auto text-base font-semibold">Dano</h3>
+          <h3 className="text-display mr-auto text-base font-semibold">
+            Dano
+            {especial && (
+              <span className="ml-2 text-sm font-normal text-amber-300">
+                ⚔ {especial.nome.replace(/^.+?\d+:\s*/, "")}
+              </span>
+            )}
+          </h3>
           {armas.length > 1 && (
             <select
               value={armaAtiva?.key ?? ""}
