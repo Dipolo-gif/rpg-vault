@@ -41,6 +41,7 @@ import {
   type CombatBlock,
   type LooseWeapon,
 } from "@/lib/effects";
+import { bonusDoTexto, custoDoPoder } from "@/lib/kulog";
 import type { SystemDef } from "@/lib/systems";
 import { cn } from "@/lib/utils";
 import { readVital, type VitalValue } from "@/lib/vitals";
@@ -109,6 +110,37 @@ export function KulogCombatTab({
   );
   const mod = (key: string) => attributeMod(atributos[key]);
 
+  /**
+   * Poderes ativos ligados: o que o texto do guia diz que soma (dado no
+   * golpe, acerto, Defesa) entra sozinho, a não ser que a habilidade já
+   * tenha esse número preenchido à mão nos efeitos.
+   */
+  const ligados = useMemo(
+    () =>
+      abilities
+        .filter(
+          (a) => a.source !== "item" && a.kind === "active" && a.is_active,
+        )
+        .map((a) => {
+          const efeitos = (a.effects ?? {}) as {
+            dano?: unknown[];
+            acerto?: number;
+            ca?: number;
+          };
+          const lido = bonusDoTexto(a.description_text);
+          return {
+            id: a.id,
+            nome: a.name,
+            custo: custoDoPoder(a.description_text),
+            dano: efeitos.dano?.length ? [] : lido.dano,
+            acerto: typeof efeitos.acerto === "number" ? 0 : lido.acerto,
+            defesa: typeof efeitos.ca === "number" ? 0 : lido.defesa,
+            proprio: lido.proprio,
+          };
+        }),
+    [abilities],
+  );
+
   const def = (key: string) =>
     system.vitals.find((v) => v.key === key) ?? {
       key,
@@ -123,10 +155,17 @@ export function KulogCombatTab({
 
   /* ---------------- números ---------------- */
 
-  const somaFontes = (campo: "acerto" | "ca") =>
-    fontes
+  const somaFontes = (campo: "acerto" | "ca") => [
+    ...fontes
       .filter((f) => typeof f.effects[campo] === "number")
-      .map((f) => ({ label: f.label, valor: f.effects[campo] as number }));
+      .map((f) => ({ label: f.label, valor: f.effects[campo] as number })),
+    ...ligados
+      .filter((l) => (campo === "ca" ? l.defesa : l.acerto) !== 0)
+      .map((l) => ({
+        label: l.nome,
+        valor: campo === "ca" ? l.defesa : l.acerto,
+      })),
+  ];
 
   const defesaFontes = somaFontes("ca");
   const defesa =
@@ -157,6 +196,12 @@ export function KulogCombatTab({
       (f.effects.dano ?? [])
         .filter((p) => p.dados?.trim())
         .map((p) => ({ label: f.label, dados: p.dados })),
+    ),
+    ...ligados.flatMap((l) =>
+      l.dano.map((p) => ({
+        label: `${l.nome}${p.tipo ? ` (${p.tipo})` : ""}`,
+        dados: p.dados,
+      })),
     ),
     ...(dadosChi > 0
       ? [{ label: `Chi (${dadosChi} ponto${dadosChi > 1 ? "s" : ""})`, dados: `${dadosChi}d${ladoChi}` }]
@@ -537,6 +582,40 @@ export function KulogCombatTab({
           aba Poderes, e itens equipados, somam aqui. Rank e propriedades da
           Materialização entram como o Mestre combinar.
         </p>
+      </section>
+
+      {/* Poderes ligados */}
+      <section className="vault-panel rounded-2xl border border-border bg-card p-4">
+        <h3 className="text-display text-base font-semibold">Poderes ligados</h3>
+        {ligados.length === 0 ? (
+          <p className="mt-1 text-xs text-muted-foreground">
+            Nenhum poder ativo agora. Ligue nas abas Poderes ou Classe: o custo
+            sai da Mana ou do Chi na hora, e o bônus aparece aqui.
+          </p>
+        ) : (
+          <ul className="mt-2 space-y-1.5 text-sm">
+            {ligados.map((l) => (
+              <li key={l.id} className="flex flex-wrap items-baseline gap-x-2">
+                <span className="font-medium">{l.nome}</span>
+                {l.custo && (
+                  <span className="text-xs text-muted-foreground">
+                    {l.custo.valor} {l.custo.recurso === "chi" ? "Chi" : "Mana"}
+                  </span>
+                )}
+                <span className="ml-auto font-mono text-xs text-primary">
+                  {[
+                    l.proprio && `${l.proprio.dados}${l.proprio.tipo ? ` ${l.proprio.tipo}` : ""}`,
+                    ...l.dano.map((d) => `+${d.dados} no golpe`),
+                    l.acerto && `${formatMod(l.acerto)} acerto`,
+                    l.defesa && `${formatMod(l.defesa)} Defesa`,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ") || "efeito no texto"}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       {/* Armas */}

@@ -5448,3 +5448,61 @@ export function grupoDoPoder(nome: string, texto: string | null): string {
   if (t.includes("mana")) return "Mana";
   return "Outros";
 }
+
+/* ------------------------------------------------------------------ */
+/* Custos e bônus lidos do texto do poder                               */
+/* ------------------------------------------------------------------ */
+
+export type CustoPoder = { recurso: "mana" | "chi"; valor: number };
+
+/**
+ * Custo do poder, lido do texto que veio do guia: "Custo 4 de Mana",
+ * "Custa 10 de Mana", "Custo: 3 Chi", "Custo: +1 de Mana".
+ */
+export function custoDoPoder(texto: string | null | undefined): CustoPoder | null {
+  if (!texto) return null;
+  const m =
+    /Cust[oa]:?\s*\+?(\d+)\s*(?:de\s+)?(Mana|Chi)\b/i.exec(texto) ??
+    /(\d+)\s+de\s+(Mana|Chi)\s+para\s+ser\s+conjurad/i.exec(texto);
+  if (!m) return null;
+  const valor = Number(m[1]);
+  if (!Number.isFinite(valor) || valor <= 0) return null;
+  return { recurso: m[2].toLowerCase() === "chi" ? "chi" : "mana", valor };
+}
+
+export type BonusPoder = {
+  /** Dados que somam ao golpe, como "+2d4 de dano de Fogo nos ataques". */
+  dano: { dados: string; tipo: string }[];
+  acerto: number;
+  defesa: number;
+  /** O dano do próprio poder, como a Bola de Fogo (4d4 de Fogo). */
+  proprio: { dados: string; tipo: string } | null;
+};
+
+const PALAVRA_SEM_TIPO = new Set(["em", "no", "nos", "na", "nas", "por", "ao", "aos", "e", "a", "o"]);
+
+/** Lê do texto os bônus que dá para somar sozinho quando o poder está ligado. */
+export function bonusDoTexto(texto: string | null | undefined): BonusPoder {
+  const r: BonusPoder = { dano: [], acerto: 0, defesa: 0, proprio: null };
+  if (!texto) return r;
+  const t = texto.replace(/\s+/g, " ");
+
+  for (const m of t.matchAll(/\+\s?(\d+d\d+)\s+de\s+dano(?:\s+(?:de\s+)?([A-Za-zÀ-ú]+))?/gi)) {
+    const tipo = m[2] && !PALAVRA_SEM_TIPO.has(m[2].toLowerCase()) ? m[2].toLowerCase() : "";
+    r.dano.push({ dados: m[1].toLowerCase(), tipo });
+  }
+  for (const m of t.matchAll(/\+\s?(\d+)\s+(?:em|nas|nos)\s+(?:jogadas\s+de\s+|testes\s+de\s+)?ataques?\b/gi)) {
+    r.acerto += Number(m[1]);
+  }
+  for (const m of t.matchAll(/\+\s?(\d+)\s+de\s+(?:Armadura|Defesa)\b/gi)) r.defesa += Number(m[1]);
+  for (const m of t.matchAll(/defesa\s+em\s+\+\s?(\d+)/gi)) r.defesa += Number(m[1]);
+
+  if (r.dano.length === 0) {
+    const m = /(?:^|[^+\dd])(\d+d\d+)\s+(?:de\s+)?dano(?:\s+(?:de\s+)?([A-Za-zÀ-ú]+))?/i.exec(t);
+    if (m) {
+      const tipo = m[2] && !PALAVRA_SEM_TIPO.has(m[2].toLowerCase()) ? m[2].toLowerCase() : "";
+      r.proprio = { dados: m[1].toLowerCase(), tipo };
+    }
+  }
+  return r;
+}

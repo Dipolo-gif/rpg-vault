@@ -35,7 +35,9 @@ import type {
   MagicItemWithUrl,
   SpellRow,
 } from "@/lib/database.types";
+import { custoDoPoder } from "@/lib/kulog";
 import { getSystem, mergeSystem, readCustom } from "@/lib/systems";
+import { readVital } from "@/lib/vitals";
 
 // A ficha vive dentro do app: atributos, proficiência, CA, medidores, testes
 // de resistência e perícias ficam na primeira aba, e as outras leem dali.
@@ -218,6 +220,22 @@ export function CharacterWorkspace({
    * decide. Aqui a tela só reflete o que ele devolveu.
    */
   async function abilityToggle(ability: AbilityRow, next: boolean) {
+    // Kulog: ligar um poder com custo já desconta Mana ou Chi.
+    const custo =
+      system.regras === "kulog" && next && ability.source !== "item"
+        ? custoDoPoder(ability.description_text)
+        : null;
+    const def = custo
+      ? system.vitals.find((v) => v.key === custo.recurso)
+      : undefined;
+    const reserva = custo && def ? readVital(stats.vitals, def) : null;
+    if (custo && reserva && reserva.current < custo.valor) {
+      toast.error(
+        `${custo.recurso === "chi" ? "Chi" : "Mana"} insuficiente: ${ability.name} custa ${custo.valor} e você tem ${reserva.current}`,
+      );
+      return;
+    }
+
     try {
       const payload = await apiFetch<{
         ability: AbilityRow;
@@ -234,6 +252,25 @@ export function CharacterWorkspace({
         patchItem(payload.item.id, {
           charges_current: payload.item.charges_current,
         });
+      }
+
+      if (custo && reserva) {
+        const gasto = await apiFetch<{ stats: CharacterStatsRow }>(
+          `/api/characters/${character.id}/stats`,
+          apiJson("PUT", {
+            vitals: {
+              ...(stats.vitals ?? {}),
+              [custo.recurso]: {
+                ...reserva,
+                current: reserva.current - custo.valor,
+              },
+            },
+          }),
+        );
+        setStats(gasto.stats);
+        toast.success(
+          `${ability.name}: −${custo.valor} ${custo.recurso === "chi" ? "Chi" : "Mana"}`,
+        );
       }
     } catch (error) {
       erro(error, "Falha ao ligar a habilidade");
