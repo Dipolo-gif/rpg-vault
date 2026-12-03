@@ -36,6 +36,7 @@ export function TalentPicker({
   onAdded,
   catalogo,
   source = "talento",
+  kind = "passive",
   titulo = "Talentos do guia",
 }: {
   open: boolean;
@@ -47,7 +48,9 @@ export function TalentPicker({
   /** Lista própria do sistema. Sem ela, vale o guia de talentos de D&D. */
   catalogo?: ItemGuia[];
   /** Aba onde o item entra. */
-  source?: "talento" | "cla";
+  source?: "talento" | "cla" | "fluxo";
+  /** Poderes entram como ativos; talentos e origens, como passivos. */
+  kind?: "active" | "passive";
   titulo?: string;
 }) {
   const [busca, setBusca] = useState("");
@@ -76,7 +79,7 @@ export function TalentPicker({
         `/api/characters/${characterId}/abilities`,
         apiJson("POST", {
           source,
-          kind: "passive",
+          kind,
           name: talento.nome,
           effects: talento.effects,
           description_html: paragrafos(talento),

@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import type { AbilityRow } from "@/lib/database.types";
-import { ORIGENS_KULOG, TALENTOS_KULOG } from "@/lib/kulog";
+import { ORIGENS_KULOG, PODERES_KULOG, TALENTOS_KULOG } from "@/lib/kulog";
 import type { SystemDef } from "@/lib/systems";
 
 const TEXTOS = {
@@ -79,7 +79,15 @@ export function AbilityTab({
 
   const kulog = system.regras === "kulog";
   const texto =
-    kulog && source === "cla"
+    kulog && source === "fluxo"
+      ? {
+          titulo: "Poderes",
+          descricao:
+            "Mana por escola e custo, técnicas de Chi, Bênçãos e Materialização. Use \"Do guia\" para buscar por nome, escola ou custo (ex.: \"custo 4\", \"fogo\", \"chi\").",
+          botao: "Adicionar à mão",
+          vazio: "Nenhum poder ainda.",
+        }
+      : kulog && source === "cla"
       ? {
           titulo: "Raça e Tribo",
           descricao:
@@ -90,7 +98,9 @@ export function AbilityTab({
       : TEXTOS[source];
   /** Clã só tem guia em Kulog, onde vira raça e tribo. */
   const temGuia =
-    source === "talento" || source === "classe" || (source === "cla" && kulog);
+    source === "talento" ||
+    source === "classe" ||
+    ((source === "cla" || source === "fluxo") && kulog);
   const minhas = abilities.filter((ability) => ability.source === source);
 
   return (
@@ -148,23 +158,29 @@ export function AbilityTab({
         onSaved={onSaved}
       />
 
-      {(source === "talento" || (source === "cla" && kulog)) && (
+      {(source === "talento" ||
+        ((source === "cla" || source === "fluxo") && kulog)) && (
         <TalentPicker
           open={pickerOpen}
           onOpenChange={setPickerOpen}
           characterId={characterId}
           jaTenho={minhas.map((ability) => ability.name)}
           onAdded={(ability) => onSaved(ability, true)}
-          source={source === "cla" ? "cla" : "talento"}
+          source={source}
+          kind={source === "fluxo" ? "active" : "passive"}
           catalogo={
             kulog
               ? source === "cla"
                 ? ORIGENS_KULOG
-                : TALENTOS_KULOG
+                : source === "fluxo"
+                  ? PODERES_KULOG
+                  : TALENTOS_KULOG
               : undefined
           }
           titulo={
-            source === "cla"
+            source === "fluxo"
+              ? "Poderes de Kulog"
+              : source === "cla"
               ? "Raças e tribos de Kulog"
               : kulog
                 ? "Talentos de Kulog"

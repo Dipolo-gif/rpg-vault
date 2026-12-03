@@ -274,16 +274,16 @@ export function CharacterWorkspace({
       <Tabs defaultValue="ficha" className="mt-6">
         <TabsList variant="line" className="w-full justify-start overflow-x-auto">
           {TABS.filter(
-            // Kulog não usa as magias de D&D nem o Fluxo do Chamas da Guerra.
-            (tab) =>
-              system.regras !== "kulog" ||
-              (tab.id !== "magias" && tab.id !== "fluxo"),
+            // Kulog não usa as magias de D&D; o Fluxo vira Poderes.
+            (tab) => system.regras !== "kulog" || tab.id !== "magias",
           ).map((tab) => (
             <TabsTrigger key={tab.id} value={tab.id}>
               <tab.icon className="size-3.5" />
               {system.regras === "kulog" && tab.id === "cla"
                 ? "Raça e Tribo"
-                : tab.label}
+                : system.regras === "kulog" && tab.id === "fluxo"
+                  ? "Poderes"
+                  : tab.label}
             </TabsTrigger>
           ))}
         </TabsList>
